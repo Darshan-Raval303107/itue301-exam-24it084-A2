@@ -46,8 +46,8 @@ function LoginPage() {
   };
 
   return (
-    <div className="page-container">
-      <div className="card form-card">
+    <div className="page-container login-page">
+      <div className="card login-card">
         <h1>MediSlot Login</h1>
         <p className="subtitle">Sign in to manage clinic appointments</p>
 

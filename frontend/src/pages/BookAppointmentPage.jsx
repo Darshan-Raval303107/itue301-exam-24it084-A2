@@ -171,7 +171,10 @@ function BookAppointmentPage() {
               </select>
             </div>
 
-            <div className="fee-banner">Payable fee: ₹{payableFee}</div>
+            <div className="fee-banner">
+              <span>Payable fee: ₹</span>
+              <span className="fee-amount">{payableFee}</span>
+            </div>
 
             <button type="submit" className="btn-primary" disabled={submitting}>
               {submitting ? 'Booking...' : 'Confirm Booking'}

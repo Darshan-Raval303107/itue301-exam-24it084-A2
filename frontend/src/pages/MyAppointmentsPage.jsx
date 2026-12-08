@@ -118,27 +118,36 @@ function MyAppointmentsPage() {
           </div>
         </div>
 
-        {loading && <p>Loading appointments...</p>}
+        {loading && (
+          <div className="spinner-wrapper">
+            <div className="spinner" aria-label="Loading" />
+          </div>
+        )}
         {error && <div className="alert-error">{error}</div>}
 
         {!loading && !error && filteredAppointments.length === 0 && (
-          <p className="subtitle">No appointments match the selected filters.</p>
+          <div className="empty-state">
+            No appointments match the selected filters.
+          </div>
         )}
 
-        {!loading &&
-          filteredAppointments.map((appt) => (
-            <AppointmentCard
-              key={appt._id}
-              appointmentNo={appt.appointmentNo}
-              doctorName={appt.doctorId?.name || 'Unknown Doctor'}
-              date={appt.date}
-              timeSlot={appt.timeSlot}
-              visitType={appt.visitType}
-              status={appt.status}
-              fee={appt.fee}
-              onCancel={handleCancel}
-            />
-          ))}
+        {!loading && filteredAppointments.length > 0 && (
+          <div className="appointments-grid">
+            {filteredAppointments.map((appt) => (
+              <AppointmentCard
+                key={appt._id}
+                appointmentNo={appt.appointmentNo}
+                doctorName={appt.doctorId?.name || 'Unknown Doctor'}
+                date={appt.date}
+                timeSlot={appt.timeSlot}
+                visitType={appt.visitType}
+                status={appt.status}
+                fee={appt.fee}
+                onCancel={handleCancel}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

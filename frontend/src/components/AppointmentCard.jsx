@@ -37,7 +37,10 @@ function AppointmentCard({
   const pillColor = STATUS_COLORS[status] || '#6b7280';
 
   return (
-    <div className="appointment-card">
+    <div
+      className="appointment-card"
+      style={{ borderLeftColor: pillColor }}
+    >
       <div className="appointment-card-header">
         <span className="appointment-no">#{appointmentNo}</span>
         <div className="appointment-badges">
@@ -51,22 +54,25 @@ function AppointmentCard({
         </div>
       </div>
 
-      <div className="appointment-card-body">
-        <p>
-          <strong>Doctor:</strong> {doctorName}
-        </p>
-        <p>
-          <strong>Date:</strong> {formatDate(date)}
-        </p>
-        <p>
-          <strong>Time Slot:</strong> {timeSlot}
-        </p>
-        <p>
-          <strong>Visit Type:</strong> {visitType}
-        </p>
-        <p>
-          <strong>Fee:</strong> ₹{fee}
-        </p>
+      <h3 className="appointment-doctor">{doctorName}</h3>
+
+      <div className="appointment-meta">
+        <div className="appointment-meta-grid">
+          <div className="meta-item">
+            <span className="meta-label">Date</span>
+            <span className="meta-value">{formatDate(date)}</span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Time Slot</span>
+            <span className="meta-value">{timeSlot}</span>
+          </div>
+          <div className="meta-item">
+            <span className="meta-label">Visit Type</span>
+            <span className="meta-value">{visitType}</span>
+          </div>
+        </div>
+
+        <div className="appointment-fee">₹{fee}</div>
       </div>
 
       {status === 'booked' && (
